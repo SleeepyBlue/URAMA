@@ -1491,7 +1491,16 @@ small,
 .skinLock68 svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2}
 .arsenal68 .chamber{justify-content:flex-start;overflow-y:auto;gap:12px}.arsenalIntro68{text-align:center}.arsenalIntro68 h2{margin:0 0 4px}.arsenalIntro68 p{margin:0;color:#d3d8ed;font-size:13px}
 .arsenalGrid68{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;padding-bottom:8px}.arsenalGrid68 button{min-width:0;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #337dc8;background:#10213b;border-radius:13px;padding:8px 3px}.arsenalGrid68 button span{font-size:clamp(11px,3vw,14px);line-height:1.15;overflow-wrap:anywhere;white-space:normal;text-align:center}.arsenalGrid68 button img{width:44px;height:44px;object-fit:contain}
-</style><style>#danger27{position:absolute;z-index:16;left:5%;right:5%;top:26%;pointer-events:none;text-align:center;color:#ff737c;background:repeating-linear-gradient(0deg,#ff23390a 0 2px,transparent 2px 6px),linear-gradient(90deg,transparent,#ff152330 25%,#ff152330 75%,transparent);border-block:2px solid #ff384a9e;box-shadow:0 0 18px #ff263b55,inset 0 0 20px #ff263b32;padding:12px 0;animation:danger27 2s both;font-weight:900;font-size:clamp(28px,9vw,54px);letter-spacing:.18em;text-shadow:0 0 12px #ff3344,0 0 3px #fff;overflow:hidden}#danger27 small{display:block;font:600 10px system-ui;letter-spacing:.28em;color:#ffb5b9}#danger27:after{content:'';position:absolute;left:0;right:0;height:2px;top:0;background:#ff8c91;box-shadow:0 0 14px #f55;animation:scan27 .65s linear infinite}@keyframes scan27{to{top:100%}}@keyframes danger27{0%{opacity:0;transform:scaleX(.4)}8%{opacity:1;transform:scaleX(1)}15%{opacity:.64}22%{opacity:1}32%{opacity:.78}40%,75%{opacity:1}100%{opacity:0}}.audio27{display:grid;gap:7px;padding:12px 0;text-align:left}.audio27 label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;font-size:13px}.audio27 input{width:100%;grid-column:1/-1;accent-color:#6ad7ff}.audio27 output{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){#danger27{animation:none}#danger27:after{animation:none}}</style><style>#gallery header{height:auto;min-height:44px;gap:8px}.uramaBrandRelease{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;text-align:left}.uramaBrandRelease span{font-size:clamp(8px,2.4vw,11px);font-weight:600;letter-spacing:0;color:#e3daf7;white-space:nowrap;margin-left:4px}.look.fixedFace .eyes{animation:none!important;opacity:1}.look.neutralFace .eyes{animation:uramaEyesRelease 4.8s steps(1) infinite}.look.neutralFace .blink{animation:uramaBlinkRelease 4.8s steps(1) infinite}@keyframes uramaEyesRelease{0%,98%,100%{opacity:1}96%{opacity:0}}@keyframes uramaBlinkRelease{0%,98%,100%{opacity:0}96%{opacity:1}}@media(prefers-reduced-motion:reduce){.look.neutralFace .eyes{animation:none!important;opacity:1}.look.neutralFace .blink{animation:none!important;opacity:0}}</style><script>window.URAMA_ASSETS={};</script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="audio.js"></script><script>
+</style><style id="ios-safe-area-f865">
+/* Keep the entire arena, including its canvas/UI, clear of iOS system overlays. */
+#app.play #ui {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+#app.play .arena {
+  width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 0.4941176));
+}
+</style>
+<style>#danger27{position:absolute;z-index:16;left:5%;right:5%;top:26%;pointer-events:none;text-align:center;color:#ff737c;background:repeating-linear-gradient(0deg,#ff23390a 0 2px,transparent 2px 6px),linear-gradient(90deg,transparent,#ff152330 25%,#ff152330 75%,transparent);border-block:2px solid #ff384a9e;box-shadow:0 0 18px #ff263b55,inset 0 0 20px #ff263b32;padding:12px 0;animation:danger27 2s both;font-weight:900;font-size:clamp(28px,9vw,54px);letter-spacing:.18em;text-shadow:0 0 12px #ff3344,0 0 3px #fff;overflow:hidden}#danger27 small{display:block;font:600 10px system-ui;letter-spacing:.28em;color:#ffb5b9}#danger27:after{content:'';position:absolute;left:0;right:0;height:2px;top:0;background:#ff8c91;box-shadow:0 0 14px #f55;animation:scan27 .65s linear infinite}@keyframes scan27{to{top:100%}}@keyframes danger27{0%{opacity:0;transform:scaleX(.4)}8%{opacity:1;transform:scaleX(1)}15%{opacity:.64}22%{opacity:1}32%{opacity:.78}40%,75%{opacity:1}100%{opacity:0}}.audio27{display:grid;gap:7px;padding:12px 0;text-align:left}.audio27 label{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;font-size:13px}.audio27 input{width:100%;grid-column:1/-1;accent-color:#6ad7ff}.audio27 output{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){#danger27{animation:none}#danger27:after{animation:none}}</style><style>#gallery header{height:auto;min-height:44px;gap:8px}.uramaBrandRelease{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;text-align:left}.uramaBrandRelease span{font-size:clamp(8px,2.4vw,11px);font-weight:600;letter-spacing:0;color:#e3daf7;white-space:nowrap;margin-left:4px}.look.fixedFace .eyes{animation:none!important;opacity:1}.look.neutralFace .eyes{animation:uramaEyesRelease 4.8s steps(1) infinite}.look.neutralFace .blink{animation:uramaBlinkRelease 4.8s steps(1) infinite}@keyframes uramaEyesRelease{0%,98%,100%{opacity:1}96%{opacity:0}}@keyframes uramaBlinkRelease{0%,98%,100%{opacity:0}96%{opacity:1}}@media(prefers-reduced-motion:reduce){.look.neutralFace .eyes{animation:none!important;opacity:1}.look.neutralFace .blink{animation:none!important;opacity:0}}</style><script>window.URAMA_ASSETS={};</script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="audio.js"></script><script>
 const RunOld=(()=>{
 "use strict";
 const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i)),
@@ -3988,7 +3997,7 @@ const names = split(
   extra = [
     "Tamaño",
     "Tamaño|Duración|Freno",
-    "Tamaño",
+    "Radio de explosión",
     "Tamaño|Rebotes",
     "Prob. crítica|Daño crítico",
     "Alcance del salto|Aturdimiento|Duración",
@@ -4284,6 +4293,21 @@ function jet52(w,list,half){
 }
 
 // Fixed stage-based pressure. Keep the entrance intact and blend chapter boundaries.
+// Keep the launch point and the actual travelled arc even when a target disappears.
+function mortarStart864(w,lock){
+ const x=w.x*1.05,y=759,dx=lock.x*1.05-x,dy=106+lock.y*653/656-y;
+ const k=21/Math.max(1,Math.hypot(dx,dy));
+ return {path:[{x:x+k*dx,y:y+k*dy,t:0}],bend:(lock.x*1.05-210)*.24,steps:Math.ceil(.95/wdt)};
+}
+function mortarStep864(o){
+ const a=o.path,last=a[a.length-1],j=a.length,n=o.steps;
+ const u=Math.min(1,(j-1)/n),v=Math.min(1,j/n),s=Math.sin(u*Math.PI),t=Math.sin(v*Math.PI);
+ const k=Math.max(1,n-j+1);
+ const dx=(o.x*1.05-last.x+o.bend*s)/k+o.bend*(t-s);
+ const dy=(106+o.y*653/656-last.y-44*s)/k-44*(t-s);
+ const scale=36/Math.max(36,Math.hypot(dx,dy));
+ a.push({x:last.x+dx*scale,y:last.y+dy*scale,t:j*wdt});
+}
 function expertFixed863(n){
  const factors=[.61,.72,1.12,1.55,2.4,1.95,2,2.65,2.85,1.95];
  const x=max(0,min(9,(n-5)/10)), i=floor(x);
@@ -5749,14 +5773,20 @@ class Run {
           if (!lock) return;
           reservations.set(lock, 1 + (reservations.get(lock) || 0));
           w.direction = Math.atan2(lock.y - w.y, lock.x - w.x);
-          const shell = { x: lock.x, y: lock.y, lock };
+          const shell = { x: lock.x, y: lock.y, lock, ...mortarStart864(w,lock) };
           (this.shells ??= []).push(shell);
           trace(big ? "heavy" : "cast2", w, shell, 0.95);
-          this.after(0.95, () => {
-            this.shells = this.shells.filter((v) => v !== shell);
-            reservations.set(lock, reservations.get(lock) - 1);
+          const impact864 = () => {
             if (!shell.lock || shell.lock.h <= 0 || shell.lock.hide)
               shell.lock = this.near(shell);
+            const tip=shell.path[shell.path.length-1];
+            if(shell.lock && Math.hypot(tip.x-shell.lock.x*1.05,tip.y-106-shell.lock.y*653/656)>0.001){
+              this.after(wdt,impact864);
+              return;
+            }
+            shell.finished=true;
+            this.shells = this.shells.filter((v) => v !== shell);
+            reservations.set(lock, reservations.get(lock) - 1);
             if (!shell.lock) return;
             p = { x: shell.lock.x, y: shell.lock.y };
             this.impacts = (this.impacts || 0) + 1;
@@ -5793,7 +5823,8 @@ class Run {
                 burst(p,R*(s(2)?1.30:1)*(big?2:1),D*(s(2)?1.25:1)*(big?3:1)*1.10);
               });
             }
-          });
+          };
+          this.after(.95,impact864);
         });
     }
     if (i == 3)
@@ -6369,6 +6400,7 @@ class Run {
         o.x = o.lock.x;
         o.y = o.lock.y;
       }
+      if(o.path)mortarStep864(o);
     }
     if (this.done) return;
     let due = this.jobs.filter((j) => j.at <= this.t + 1e-8);
@@ -6445,7 +6477,7 @@ class Run {
     if(this.drops)this.drops=this.drops.filter(d=>this.t-d.t<.81);
     if (this.visual)
       this.fx = this.fx.filter(
-        (f) => (f.left = f.life - (this.wt - f.born)) > 1e-8,
+        (f) => f.target?.path && (f.type==="cast2"||f.type==="heavy") ? !f.target.finished : (f.left = f.life - (this.wt - f.born)) > 1e-8,
       );
     const wavesOver=max(this.spawn,(this.tick+1)*dt)>this.time-19 && (this.boss<0||this.sent);
     if (!this.en.length && (this.t>=this.time || (!this.protectedBase && wavesOver))) {
@@ -6616,7 +6648,7 @@ function explain(o){
   if(m){const a=Number(m[2].replace(",",".")),b=Number(m[4].replace(",",".")),delta=Math.round((b/a-1)*100);return "Proyectiles "+m[1]+" → "+m[3]+(delta?" · "+(delta<0?"−":"+")+Math.abs(delta)+" % de daño":" · Mismo daño");}
  }
  const m=d.match(/^(?:Desplazamiento )?([\d,]+) % del (ancho|campo)(?:\/s)? → ([\d,]+) % del (ancho|campo)(?:\/s)?$/);
- if(m){const a=Number(m[1].replace(",",".")),b=Number(m[3].replace(",","."));if(a>0)return "+"+Math.round((b/a-1)*100)+" % de "+(o.title.includes("Empuje")?"empuje":o.title.includes("Atracción")?"atracción":o.title.includes("Cobertura")?"dispersión":o.title.includes("Tamaño")?"tamaño":"alcance");}
+ if(m){const a=Number(m[1].replace(",",".")),b=Number(m[3].replace(",","."));if(a>0)return "+"+Math.round((b/a-1)*100)+" % de "+(o.title.includes("Empuje")?"empuje":o.title.includes("Atracción")?"atracción":o.title.includes("Cobertura")?"dispersión":o.title.includes("Radio de explosión")?"radio":o.title.includes("Tamaño")?"tamaño":"alcance");}
  return d;
 }
 const BASE_RATE = worldRate;
@@ -9306,6 +9338,14 @@ const renderOriginal = (() => {
     }
     ctx.restore();
   }
+  function mortarDraw864(f,sub){
+    const o=f.target,a=o.path,j=a.length-1,k=max(0,j-1),p=a[k],z=a[j],v=clamp(sub/wdt,0,1);
+    const x=lerp(p.x,z.x,v),y=lerp(p.y,z.y,v),age=lerp(p.t,z.t,v);
+    const trail=a.slice(max(0,k-20),k+1);
+    trail.push({x,y,t:age});
+    G.extraP.push({x,y,trail,kind:keys[2],heavy:f.type==="heavy",start:a[0],age,
+      height:sin(PI*min(1,age/(o.steps*wdt))),angle:angle(p.x,p.y,z.x,z.y),col:C.mortar});
+  }
   function fly(f, u, m, q, i) {
     let a = angle(m.x, m.y, q.x, q.y),
       src =
@@ -9967,6 +10007,7 @@ const renderOriginal = (() => {
             : f.type.startsWith("cast")
               ? Number(f.type.slice(4))
               : 0;
+        if (i===2 && f.target?.path){mortarDraw864(f,sub);continue;}
         if (i === 2 && f.target?.lock) q = point(f.target);
         if (i == 0 && (f.target?.lock || f.target?.h > 0)) q = point(f.target);
         fly(f, u, m, q, i);
@@ -10145,8 +10186,9 @@ const renderOriginal = (() => {
       1,
       entry,
     );
-    if(!entry && !g.done && g.frenzy?.()){
-      const remaining=clamp(1-((g.wt-g.frenzyStart)%15)/5,0,1);
+    if(!entry && !g.done && g.gunSpec===0 && g.wt>=g.frenzyStart){
+      const phase=(g.wt-g.frenzyStart)%15;
+      const remaining=clamp(g.frenzy()?1-phase/5:(phase-5)/10,0,1);
       ctx.save();ctx.lineCap="round";
       line(185,802,235,802,"#b8cdff35",4);
       if(remaining>0){ctx.shadowBlur=6;ctx.shadowColor="#ffad54";line(185,802,185+50*remaining,802,"#ffb65f",3);}
@@ -10409,8 +10451,24 @@ function gallery(i, dir = 0) {
   if (!dir && old == i)
     $("gallery").querySelector("article").style.animation = "none";
 }
+// Keep the original reward keys for replays. Only the card presentation changes.
+function reward865(o){
+  switch(o.title){
+    case "Daño global +30 %":return ["Daño +30 %","Para el cañón y todos los módulos."];
+    case "Recarga −15 %":return ["Recarga −15 %","Los módulos se recargan antes."];
+    case "Dos estrellas":return ["Dos estrellas","Sube dos niveles.",arms.indexOf(o.desc)];
+    case "Dos proyectiles":return ["Dos proyectiles más","En cada disparo del cañón."];
+    case "Dos escudos":return ["Dos escudos","Bloquean dos impactos. No frenan a jefes ni minijefes.","shield"];
+    case "Elementos +40 %":return ["Daño elemental +40 %","Fuego, hielo y electricidad."];
+    case "Área +40 %":case "Daño en área +40 %":return ["Daño en área +40 %","Más daño en la misma zona."];
+    case "Control +30 %":return ["Control +30 %","Potencia el empuje, la ralentización y el aturdimiento."];
+    case "Crítico +75 %":return ["Daño crítico +75 %","Solo afecta al cañón."];
+    case "Módulo +50 %":return ["Daño +50 %","Solo para este módulo.",arms.indexOf(o.desc)];
+  }
+}
 function upgradeCard(o, i, drop) {
-  const k =
+  const reward=g.type==="bonus"?reward865(o):null;
+  const k = reward?.[2] ?? (
     g.type == "elite"
       ? "hidden"
       : o.icon == "shield"
@@ -10419,12 +10477,12 @@ function upgradeCard(o, i, drop) {
           ? Number(o.icon.slice(1))
           : g.type == "evo"
             ? [2, 8, 1, 5][i]
-            : "main";
+            : "main");
   const mod = g.mods.find((w) => w.i === k),
     freshModule = arms.includes(o.title);
   const tint = rarityColors66[o.rare] || rarityColors66[0];
-  let lv = mod?.lv ?? (freshModule ? 0 : k==="main"&&g instanceof Run?g.gunLv:null),
-    next = freshModule
+  let lv = g.type==="bonus" ? null : mod?.lv ?? (freshModule ? 0 : k==="main"&&g instanceof Run?g.gunLv:null),
+    next = g.type==="bonus" ? null : freshModule
       ? 1
       : mod
         ? Math.min(9, lv + (g.type == "normal" ? 1 : 0))
@@ -10445,7 +10503,7 @@ function upgradeCard(o, i, drop) {
       : mod
         ? arms[k]
         : "Especial";
-  return `<button class="card" style="--j:${i};--t:${tint};--rare:${tint}" onclick="confirmPick(this,${i},${drop})"><span class="emblem">${typeof k==="number"?img("icon"+k,52):glyph(k)}</span><div><small>${tag}</small><h3>${o.title.split(" · ").at(-1)}</h3><p>${explain(
+  return `<button class="card" style="--j:${i};--t:${tint};--rare:${tint}" onclick="confirmPick(this,${i},${drop})"><span class="emblem">${typeof k==="number"?img("icon"+k,52):glyph(k)}</span><div><small>${tag}</small><h3>${reward?.[0] ?? o.title.split(" · ").at(-1)}</h3><p>${reward?.[1] ?? explain(
     o,
   )
     .replace(" · ★ 1", "")
