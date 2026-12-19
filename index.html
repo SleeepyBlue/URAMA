@@ -1474,6 +1474,12 @@ small,
 #app:not(.play) .annotation63 small{color:#e6bcff}
 #app:not(.play) :is(.primary:disabled,button:disabled){box-shadow:none}
 </style><style>.rarityFX66{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20}.rarityFX66 .wave66,.rarityFX66 .ray66,.rarityFX66 .spark66{position:absolute;pointer-events:none}.rarityFX66 .wave66{border:2px solid var(--t);border-radius:50%;width:44px;height:44px;left:var(--x);top:var(--y);box-shadow:0 0 12px var(--t);animation:wave66 var(--dur) ease-out both;animation-delay:var(--delay,0ms)}.rarityFX66 .spark66{width:var(--size);height:var(--size);left:var(--x);top:var(--y);background:var(--t);box-shadow:0 0 8px var(--t);border-radius:2px;animation:spark66 var(--dur) ease-out both}.rarityFX66 .ray66{width:2px;height:70px;left:var(--x);top:var(--y);background:linear-gradient(transparent,var(--t),white,transparent);animation:ray66 var(--dur) ease-out both}.choices .card.rarityPicked66{animation:confirm66 var(--dur) ease-out both}.choices .card.rarityPicked66:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 15%,color-mix(in srgb,var(--t) 65%,transparent),transparent 80%);animation:sweep66 var(--dur) ease-out both;pointer-events:none}@keyframes confirm66{0%,100%{transform:scale(1)}25%{transform:scale(1.035);box-shadow:0 0 28px var(--t),inset 0 0 16px var(--t)}}@keyframes sweep66{0%{opacity:0;clip-path:inset(0 100% 0 0)}35%{opacity:.55}100%{opacity:0;clip-path:inset(0 0 0 100%)}}@keyframes wave66{0%{opacity:.85;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(var(--scale))}}@keyframes spark66{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(90deg) scale(.25)}}@keyframes ray66{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) scaleY(.1)}30%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) scaleY(3)}}
+.choices.reveal869 .card{animation:none;opacity:.17}
+.choices.reveal869 .card.won869{--t:#ffdc88!important;opacity:1;border-color:#ffdc88;background:linear-gradient(115deg,#53351e,#191323 66%);box-shadow:0 0 20px #ffb34e44}
+.choices.reveal869 .card.won869 .emblem{font-size:28px;color:#ffdc88;border-color:#ffdc88}
+.choices.reveal869 .card.won869 small{color:#ffdc88}
+.choices.reveal869 .card.won869.turn869{animation:reveal869 .35s ease-out}
+@keyframes reveal869{from{transform:rotateX(75deg);filter:brightness(2)}}
 .choices.moving .card.rarityPicked66{animation:confirm66 var(--dur) ease-out both;isolation:isolate;z-index:2;}
 .choices .card{border-color:color-mix(in srgb,var(--t) 72%,transparent);background:linear-gradient(105deg,color-mix(in srgb,var(--t) 26%,#080913),#080813ed 56%);box-shadow:inset 0 0 16px #a0bbff0d,0 0 13px color-mix(in srgb,var(--t) 26%,transparent)}
 .choices .card h3{color:color-mix(in srgb,var(--t) 35%,white)}
@@ -3675,7 +3681,7 @@ class Run {
               ups.push([v, i, w]);
           });
       group(35, ups);
-      group(5, this.shield < 8 ? [["Escudo", 0, "shield"]] : []);
+      group(5, this.shield < 8 && (this.replayPre868 || !this.banned.includes("Escudo")) ? [["Escudo", 0, "shield"]] : []);
       while (pool.length && opts.length < 3 + (this.u.l3 || 0)) {
         let z = this.rng() * pool.reduce((a, g) => a + g.weight, 0),
           g = pool.find((g) => (z -= g.weight) <= 0) || pool[0],
@@ -3703,12 +3709,12 @@ class Run {
             if(i===1)z.rBonus=(w.rBonus||1)*[.85,.78,.70,.60][rare]/.85**amount;
             return z};
           const val=x=>{
-            if(!w){if(i===2){const h=this.h.slice();h[i]=x;const S=gunStats(this.u,h,this.mk,this.power,this.crit,this.more||0), count=S.count+(this.more||0);return count+" disparos / "+fmt(count*S.damage)+" daño por salva";}return gunValue(this,i,x);}
+            if(!w){if(i===2){const h=this.h.slice();h[i]=x;const S=gunStats(this.u,h,this.mk,this.power,this.crit,this.more||0), count=S.count+(this.more||0);return count+" disparos / "+fmt(count*S.damage)+" daño por disparo";}return gunValue(this,i,x);}
             const a=A.slice();a[i]=x;
             if(i===5)return [1,0,5,1,0,6,0,0,0,8,2,0][w.i]+(w.i===9?2:1)*x+(w.i===5&&w.s.includes(0)?2:0);
             return weaponValues(w.i,a,this,x===v?bonus({...w,lv:min(9,w.lv+1)}):w)[i];
           };
-          const prefix=w?"":({6:"Desplazamiento ",7:"Daño recibido ",9:"Daño en área ",10:"Saltos ",11:"Rebotes en paredes ",12:"Remate bajo ",13:"Disparos extra cada 5 salvas · ",14:"Daño por impacto consecutivo ",15:"Daño de la bala extra "})[i]||"";
+          const prefix=w?"":({6:"Desplazamiento ",7:"Daño recibido ",9:"Daño en área ",10:"Saltos ",11:"Rebotes en paredes ",12:"Remate bajo ",13:"Cada 5 disparos · Disparos extra · ",14:"Daño por impacto consecutivo ",15:"Daño de la bala extra "})[i]||"";
           take(
             (w ? arms[w.i] + " · " : "") + name,
             prefix+val(A[i]) + " → " + val(v),
@@ -4435,6 +4441,12 @@ class Run {
       H = (small === 1 ? 20 : small === 3 ? 55 : hp[k]) * m;
     if(this.expert && this.n>=51 && this.n<=70){const p=min(1,(this.n-50)/3,(71-this.n)/3)*min(1,max(0,(scalePhase-.50)/.20)); const q=1+(boss?2.45:1.65)*p; m*=q; H*=q;}
     if(!this.expert && (this.n===2 || this.n===3 || this.n===5)){const relief=1-.20*(1-min(1,max(0,(scalePhase-.35)/.20))); H*=relief; m*=relief;}
+    // Normal F8.6.9. Only new spawns, including the final boss.
+    if(!this.expert && !this.pre869){
+      const f=this.t/this.time,late=min(1,max(0,(this.n-20)/45));
+      const extra=25*late*min(1,max(0,(f-.30)/.40));
+      H*=1+4*min(1,max(0,(f-.50)/.33))+extra;
+    }
     let e = {
       k,
       x: max(r, min(400 - r, x)),
@@ -6234,7 +6246,7 @@ class Run {
               ups.push([v, i, w]);
           });
       group(35, ups);
-      group(5, this.shield < 8 ? [["Escudo", 0, "shield"]] : []);
+      group(5, this.shield < 8 && (this.replayPre868 || !this.banned.includes("Escudo")) ? [["Escudo", 0, "shield"]] : []);
       while (pool.length && opts.length < 3 + (this.u.l3 || 0)) {
         let z = this.rng() * pool.reduce((a, g) => a + g.weight, 0),
           g = pool.find((g) => (z -= g.weight) <= 0) || pool[0];
@@ -6278,7 +6290,7 @@ class Run {
             if(i===5)return [1,0,5,1,0,6,0,0,0,8,2,0][w.i]+(w.i===9?2:1)*x+(w.i===5&&w.s.includes(0)?2:0);
             return weaponValues(w.i,a,x===v?{...this,modSteps:(this.modSteps||0)+1}:this,x===v?bonus({...w,lv:min(9,w.lv+1)}):w)[i];
           };
-          const prefix=w?"":({2:"Proyectiles × daño individual · ",6:"Desplazamiento ",7:"Daño recibido ",9:"Daño en área ",10:"Saltos ",11:"Rebotes en paredes ",12:"Remate bajo ",13:"Disparos extra cada 5 salvas · ",14:"Daño por impacto consecutivo ",15:"Daño de la bala extra "})[i]||"";
+          const prefix=w?"":({2:"Proyectiles × daño individual · ",6:"Desplazamiento ",7:"Daño recibido ",9:"Daño en área ",10:"Saltos ",11:"Rebotes en paredes ",12:"Remate bajo ",13:"Cada 5 disparos · Disparos extra · ",14:"Daño por impacto consecutivo ",15:"Daño de la bala extra "})[i]||"";
           take(
             (w ? arms[w.i] + " · " : "") + name,
             prefix+val(A[i]) + " → " + val(v),
@@ -6628,7 +6640,7 @@ const armHint = split(
   "Prioriza los grupos que se acercan a la base.|Tormenta de hielo que daña y ralentiza.|Bombardea con cinco proyectiles.|Esfera que atraviesa objetivos y rebota en paredes.|Sigue al enemigo más cercano a la base.|Encadena descargas y puede aturdir.|Deja una zona de fuego persistente.|Atrae enemigos al centro de un vórtice.|Quema en un cono a corta distancia.|Dispara perdigones que empujan.|Coloca explosivos junto a la base.|Empuja y daña en semicírculo.",
 );
 
-const specialHint=[["Al impactar, genera tres explosiones de menor daño.", "Doble daño en el centro.", "Acelera a mitad de vuelo. +40 % de daño y +25 % de tamaño.", "El misil se abre en tres cabezas con un 52 % del daño cada una.", "Ignora el 50 % del blindaje físico.", "Reparte los misiles entre enemigos y garantiza al menos 2 por salva.", "Las bajas provocadas por el impacto explotan al 50 % del daño del misil."], ["Tras 2 s dentro de la tormenta, congela hasta 2 s.", "Congela a los enemigos y bloquea el avance de los que vienen detrás.", "Cristales crecen desde la nube y estallan cada segundo.", "Pulsos eléctricos dentro de la tormenta.", "Los enemigos afectados reciben +25 % de daño de fuego durante 4 s.", "Al morir congelado, el enemigo estalla y daña a los cercanos.", "La nube se expande hasta un 70 % más de tamaño."], ["Reduce el blindaje antes del impacto.", "Deja fuego 3 s en cada impacto.", "Bombardeo horizontal. +30 % de tamaño y +25 % de daño.", "El último proyectil inflige el triple de daño y tiene el doble de tamaño.", "Reduce a la mitad la dispersión de la salva. +15 % de daño.", "Cada impacto emite una onda que daña y empuja.", "Tras el impacto, otra explosión adherida al objetivo al 110 % del daño."], ["+15 % de daño y velocidad en cada rebote.", "El primer rebote crea una segunda esfera al 65 % del daño.", "Cada enemigo atravesado genera una onda expansiva.", "Deja fuego durante 3 s al rebotar.", "Aplica frío acumulable al atravesar enemigos.", "30 % de probabilidad de aturdir.", "Explota en el primer enemigo de cada trayecto. Se recarga al rebotar."], ["Atraviesa enemigos y busca alineaciones favorables, priorizando amenazas cercanas.", "Del objetivo salen dos rayos al 42 % de potencia.", "+50 % de daño contra objetivos por debajo del 30 % de vida.", "El blanco recibe +25 % de daño posterior.", "Engrosa el rayo y aumenta su daño hasta el doble.", "Termina con un barrido de lado a lado.", "30 % de probabilidad de aturdir por pulso."], ["Alcanza a dos enemigos adicionales.", "+15 % de daño acumulado por salto.", "+30 % de daño eléctrico recibido durante 10 s.", "Campos eléctricos durante 2 s en los impactos.", "Marca al primer blanco y repite tres descargas desde el módulo.", "Ralentiza a los afectados.", "Recorre la cadena en sentido inverso al 50 % de daño."], ["La quemadura persiste 3 s al salir.", "El fuego salta por contacto a otros enemigos.", "Doble daño en el centro.", "Explota al aterrizar.", "Cada baja dentro del fuego suma 0,5 s, hasta 3 s extra.", "Lanza tres bolas de fuego por segundo desde la zona.", "El tamaño crece hasta un 70 %."], ["Contracción final y explosión de área.", "Triplica el daño propio del núcleo.", "El daño recibido aumenta hasta un 60 % hacia el centro.", "Ralentiza a las víctimas.", "Incendia a los enemigos atrapados.", "Puede aturdir en cada pulso.", "Al cerrarse, empuja a los enemigos hacia arriba."], ["Mantiene una quemadura de 3 s.", "+50 % contra objetivos con menos del 30 % de vida.", "Dos chorros independientes al 75 % de potencia cada uno.", "El fuego se vuelve azul y duplica el daño al mantener el blanco.", "Explosión al eliminar a un enemigo.", "Ralentiza en el cono.", "Arcos eléctricos con posibilidad de aturdir."], ["Dos salvas consecutivas al 75 % de daño.", "Cada perdigón atraviesa un enemigo.", "−22 % de dispersión y +50 % de daño.", "Pequeña explosión con cada impacto.", "Los perdigones que llegan a una pared se reflejan una vez.", "El empujón daña a los enemigos con los que choca la víctima.", "25 % de probabilidad de aturdir por impacto."], ["Detona de nuevo tras 1 s.", "Aumenta la distancia de activación y el tamaño de la explosión.", "Despliega patas y persigue al enemigo más cercano.", "Cada mina libera tres cargas pequeñas sin recursión.", "Enlaza minas cercanas. Cruzar el haz causa daño.", "Congela hasta 2 s en la explosión.", "Aturde hasta 1 s en la explosión."], ["Emite una segunda onda tras 1,25 s.", "Los enemigos empujados dañan y empujan a otros al chocar.", "Ralentiza un 50 % durante 3 s.", "Más daño cuanto mayor sea el desplazamiento.", "La onda incendia a los enemigos.", "Aplica frío acumulable.", "Tras la onda, un arco bloquea el avance durante 5 s. Los enemigos que ya lo cruzaron siguen avanzando."]] ;
+const specialHint=[["Al impactar, genera tres explosiones de menor daño.", "Doble daño en el centro.", "Acelera a mitad de vuelo. +40 % de daño y +25 % de tamaño.", "El misil se abre en tres cabezas con un 52 % del daño cada una.", "Ignora el 50 % del blindaje físico.", "Reparte los misiles entre enemigos y garantiza al menos 2 por disparo.", "Las bajas provocadas por el impacto explotan al 50 % del daño del misil."], ["Tras 2 s dentro de la tormenta, congela hasta 2 s.", "Congela a los enemigos y bloquea el avance de los que vienen detrás.", "Cristales crecen desde la nube y estallan cada segundo.", "Pulsos eléctricos dentro de la tormenta.", "Los enemigos afectados reciben +25 % de daño de fuego durante 4 s.", "Al morir congelado, el enemigo estalla y daña a los cercanos.", "La nube se expande hasta un 70 % más de tamaño."], ["Reduce el blindaje antes del impacto.", "Deja fuego 3 s en cada impacto.", "Bombardeo horizontal. +30 % de tamaño y +25 % de daño.", "El último proyectil inflige el triple de daño y tiene el doble de tamaño.", "Reduce a la mitad la dispersión del disparo. +15 % de daño.", "Cada impacto emite una onda que daña y empuja.", "Tras el impacto, otra explosión adherida al objetivo al 110 % del daño."], ["+15 % de daño y velocidad en cada rebote.", "El primer rebote crea una segunda esfera al 65 % del daño.", "Cada enemigo atravesado genera una onda expansiva.", "Deja fuego durante 3 s al rebotar.", "Aplica frío acumulable al atravesar enemigos.", "30 % de probabilidad de aturdir.", "Explota en el primer enemigo de cada trayecto. Se recarga al rebotar."], ["Atraviesa enemigos y busca alineaciones favorables, priorizando amenazas cercanas.", "Del objetivo salen dos rayos al 42 % de potencia.", "+50 % de daño contra objetivos por debajo del 30 % de vida.", "El blanco recibe +25 % de daño posterior.", "Engrosa el rayo y aumenta su daño hasta el doble.", "Termina con un barrido de lado a lado.", "30 % de probabilidad de aturdir por pulso."], ["Alcanza a dos enemigos adicionales.", "+15 % de daño acumulado por salto.", "+30 % de daño eléctrico recibido durante 10 s.", "Campos eléctricos durante 2 s en los impactos.", "Marca al primer blanco y repite tres descargas desde el módulo.", "Ralentiza a los afectados.", "Recorre la cadena en sentido inverso al 50 % de daño."], ["La quemadura persiste 3 s al salir.", "El fuego salta por contacto a otros enemigos.", "Doble daño en el centro.", "Explota al aterrizar.", "Cada baja dentro del fuego suma 0,5 s, hasta 3 s extra.", "Lanza tres bolas de fuego por segundo desde la zona.", "El tamaño crece hasta un 70 %."], ["Contracción final y explosión de área.", "Triplica el daño propio del núcleo.", "El daño recibido aumenta hasta un 60 % hacia el centro.", "Ralentiza a las víctimas.", "Incendia a los enemigos atrapados.", "Puede aturdir en cada pulso.", "Al cerrarse, empuja a los enemigos hacia arriba."], ["Mantiene una quemadura de 3 s.", "+50 % contra objetivos con menos del 30 % de vida.", "Dos chorros independientes al 75 % de potencia cada uno.", "El fuego se vuelve azul y duplica el daño al mantener el blanco.", "Explosión al eliminar a un enemigo.", "Ralentiza en el cono.", "Arcos eléctricos con posibilidad de aturdir."], ["Dos disparos consecutivos al 75 % de daño.", "Cada perdigón atraviesa un enemigo.", "−22 % de dispersión y +50 % de daño.", "Pequeña explosión con cada impacto.", "Los perdigones que llegan a una pared se reflejan una vez.", "El empujón daña a los enemigos con los que choca la víctima.", "25 % de probabilidad de aturdir por impacto."], ["Detona de nuevo tras 1 s.", "Aumenta la distancia de activación y el tamaño de la explosión.", "Despliega patas y persigue al enemigo más cercano.", "Cada mina libera tres cargas pequeñas sin recursión.", "Enlaza minas cercanas. Cruzar el haz causa daño.", "Congela hasta 2 s en la explosión.", "Aturde hasta 1 s en la explosión."], ["Emite una segunda onda tras 1,25 s.", "Los enemigos empujados dañan y empujan a otros al chocar.", "Ralentiza un 50 % durante 3 s.", "Más daño cuanto mayor sea el desplazamiento.", "La onda incendia a los enemigos.", "Aplica frío acumulable.", "Tras la onda, un arco bloquea el avance durante 5 s. Los enemigos que ya lo cruzaron siguen avanzando."]] ;
 function explain(o){
  if(g.type?.s)return specialHint[g.type.i][spec[g.type.i].indexOf(o.title)];
  let w=arms.indexOf(o.title);
@@ -6816,7 +6828,7 @@ const help = [
   [
     "Empieza con el módulo elegido. Consume un hueco.",
     "Renueva las cartas una vez más",
-    "Retira una mejora de esta partida",
+    "Elige una mejora para eliminarla durante esta partida y renovar todas las opciones.",
     "Elige entre cuatro opciones",
     "Mejora las probabilidades de rareza",
     "+5 % de experiencia",
@@ -6885,7 +6897,7 @@ function start(seed = (Math.random() * 4294967296) >>> 0,legacy=false) {
     test.expert = expert;
     saveTest();
   }
-  journal = { engine:legacy?55:56,seed, n, expert, tick: 0, actions: [] };
+  journal = { engine:legacy?55:56,pre868Actions:0,pre868Tick:0,curve869:true,seed, n, expert, tick: 0, actions: [] };
   g = lab40 ? new (lab40.version?Run:RunOld)(lab40.profile,n,expert,seed,true) : new (legacy?RunOld:Run)(p,n,expert,seed,true);
   paused = manual = false;
   newMusicRun27(g);
@@ -7062,7 +7074,7 @@ function finish() {
   );
 
   save();
-  let advance = !expert && pct >= 50 && n < 100;
+  const advance = n < 100 && (expert ? pct === 100 && available().includes(n + 1) : pct >= 50);
   if(pct>=50)sfx27("reward"+(pct>=100?100:pct>=75?75:50),.70,.1);
   syncAudio27();
   modal(
@@ -10525,10 +10537,33 @@ function playRarity66(button,k){
   if(k===3)for(let j=0;j<6;j++)spawn('ray',{'--angle':j*30+'deg'});
   return {dur,stage};
 }
+function revealElite869(layer,button,i) {
+  const run=g, before=run.h.slice(0,2), shield=run.shield;
+  record("choose",i);
+  run.choose(i);
+  checkpoint();
+  const [icon,name,detail]=run.shield>shield ? [glyph("shield"),"+1 escudo","Bloquea un impacto"]
+    : run.h[0]>before[0] ? [glyph("main"),"Potencia +"+(run.h[0]-before[0]),"Más daño por disparo"]
+    : run.h[1]>before[1] ? ["»","Cadencia +"+(run.h[1]-before[1]),"Disparas más rápido"]
+    : [img("res0",32),"Oro extra","Para el botín de la fase"];
+  layer.classList.add("reveal869");
+  button.classList.add("won869");
+  layer.querySelector("h2").textContent="Premio de élite";
+  button.innerHTML='<span class="emblem">'+icon+'</span><div><small>PREMIO OBTENIDO</small><h3>'+name+'</h3><p>'+detail+'</p></div>';
+  if(p.fx&&!matchMedia("(prefers-reduced-motion: reduce)").matches)button.classList.add("turn869");
+  sfx27("rarity0",.65,.1);
+  setTimeout(()=>{
+    if(g!==run || !layer.isConnected)return;
+    if(run.offers.length)cards();
+    else if(document.hidden)pausePanel();
+    else resume();
+  },1550);
+}
 function confirmPick(button, i, drop) {
   let layer = $("pop").firstChild;
   if (!layer || layer.inert || !g.offers[i]) return;
   layer.inert = true;
+  if(!drop && g.type==="elite")return revealElite869(layer,button,i);
   button.classList.add("picked");
   for(const star of button.querySelectorAll(".rank .gain")){star.textContent="★";star.classList.add("igniteStar");}
   layer.classList.add("moving");
@@ -11107,9 +11142,15 @@ function recovery() {
   try {
     g.intro = 0;
     g.visual = false;
+    g.pre869 = !s.curve869;
+    // Keep historical card indices stable when resuming older runs.
+    if(!Number.isInteger(s.pre868Tick))s.pre868Tick=s.tick;
+    if(!Number.isInteger(s.pre868Actions))s.pre868Actions=s.actions.length;
     let i = 0;
     while (true) {
+      g.replayPre868 = g.tick < s.pre868Tick;
       while (s.actions[i] && s.actions[i][0] == g.tick) {
+        g.replayPre868 = i < s.pre868Actions;
         let [t, k, a] = s.actions[i++];
         if (k == "choose") g.choose(a);
         if (k == "drop") {
@@ -11127,6 +11168,7 @@ function recovery() {
       if (g.offers.length) throw Error("Elección pendiente");
       g.step();
     }
+    g.replayPre868 = false;
     journal = s;
     g.visual = true;
     manual = !!g.aim;
