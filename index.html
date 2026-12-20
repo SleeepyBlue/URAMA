@@ -6741,6 +6741,34 @@ try {
   p = migrateHangar(JSON.parse(localStorage.getItem(key)) || p);
 } catch {}
 n = level(p);
+// Cache pre-coloured sprites: Safari does not consistently support Canvas2D.filter.
+const skinSpriteCache = new WeakMap();
+function skinSprite(source, degrees) {
+  if (!degrees || !source.complete || !source.naturalWidth) return source;
+  let variants = skinSpriteCache.get(source);
+  if (!variants) { variants = new Map(); skinSpriteCache.set(source, variants); }
+  if (variants.has(degrees)) return variants.get(degrees);
+  const canvas = document.createElement('canvas');
+  canvas.width = source.naturalWidth; canvas.height = source.naturalHeight;
+  const c = canvas.getContext('2d');
+  c.drawImage(source, 0, 0);
+  const pixels = c.getImageData(0, 0, canvas.width, canvas.height), d = pixels.data;
+  const a = degrees * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
+  // Standard CSS hue-rotate colour matrix, preserving alpha.
+  const m = [ .213+.787*co-.213*si, .715-.715*co-.715*si, .072-.072*co+.928*si,
+              .213-.213*co+.143*si, .715+.285*co+.140*si, .072-.072*co-.283*si,
+              .213-.213*co-.787*si, .715-.715*co+.715*si, .072+.928*co+.072*si ];
+  for (let i=0; i<d.length; i+=4) {
+    if (!d[i+3]) continue;
+    const r=d[i], g=d[i+1], b=d[i+2];
+    d[i]=m[0]*r+m[1]*g+m[2]*b;
+    d[i+1]=m[3]*r+m[4]*g+m[5]*b;
+    d[i+2]=m[6]*r+m[7]*g+m[8]*b;
+  }
+  c.putImageData(pixels,0,0);
+  variants.set(degrees,canvas);
+  return canvas;
+}
 function notify(s,ms=2900) {
   $("toast").textContent = s;
   clearTimeout(timer);
@@ -8042,8 +8070,7 @@ const renderOriginal = (() => {
     let ix = -bw / 2,
       iy = -bh / 2;
     ctx.save();
-    if (p.skin) ctx.filter = "hue-rotate(" + p.skin + "deg)";
-    if (im.complete && im.naturalWidth) ctx.drawImage(im, ix, iy, bw, bh);
+    if (im.complete && im.naturalWidth) ctx.drawImage(skinSprite(im, p.skin), ix, iy, bw, bh);
     ctx.restore();
     let fi = faces[face] || faces.neutral;
     if (im === sukiClean && fi.complete && fi.naturalWidth) {
