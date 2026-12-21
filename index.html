@@ -14415,6 +14415,7 @@ function paint(s,i,eyes=false){
 }
 const {sin,cos,PI,abs,max,min}=Math,T=2*PI,cache={},r=n=>((sin(n*41.7+13)*8273)%1+1)%1
 function suki(c,i,t,age,battle=false,thumb=false,forced=null){
+ if(i===5&&battle&&!reduced()){t=performance.now()/1000;age=t%2.6}
  const k=thumb?0:Math.pow(max(0,1-age/.78),2),z=(1+sin(t*3))/2,col='#'+colors[i][3],size=battle?.62:1
  const face=forced||(thumb?'neutral':age<.3?'enfadado':t%4.5<.12?'parpadeo':'neutral')
  const body=cache[i]??=paint(images.cuerpo_limpio,i),eye=cache[i+face]??=paint(images[face]?.naturalWidth?images[face]:images.neutral,i,true)
@@ -14854,7 +14855,7 @@ const receiver507='https://script.google.com/macros/s/AKfycby6-McY96slC9BhO9ZkW2
 function configured507(){return /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(receiver507)}
 function enabled507(){try{return configured507()&&localStorage.getItem(key+'.share507')===receiver507}catch{return false}}
 function saveShare507(on){
- try{localStorage.setItem(key+'.share507',on?receiver507:'off');return true}
+ try{localStorage.setItem(key+'.share507',on?receiver507:'off');if(!on){lastAttempt507++;localStorage.removeItem(key+'.delivery507')}return true}
  catch{notify('No se pudo guardar la preferencia');return false}
 }
 function askShare507(){
@@ -14875,17 +14876,35 @@ function answer507(on){
  $("gallery").inert=false
  closeChooser()
 }
+let lastAttempt507=0
+function status507(){
+ try{return localStorage.getItem(key+'.delivery507')||'Aún no hay intentos registrados en este parche.'}catch{return 'Estado no disponible.'}
+}
+function report507(id,msg){
+ if(id!==lastAttempt507||!enabled507())return
+ try{
+  const note=new Date().toLocaleString('es-ES')+' · '+msg
+  localStorage.setItem(key+'.delivery507',note)
+  const field=document.getElementById('delivery507')
+  if(field)field.textContent=note
+ }catch{}
+}
 function privacy507(tab,sort){
  const on=enabled507()
- chooser('Compartir estadísticas','<div class="transfer506"><p>Ayuda a equilibrar URAMA. Al finalizar cada partida se enviarán la versión, fase, dificultad, resultado, porcentaje, bajas, armas, daño y sinergias a una hoja privada del desarrollador mediante Google.</p><p>Sin nombre, identificador de jugador ni copia de tu partida. Google recibe datos técnicos de la conexión, como la IP. Puedes detener los envíos futuros aquí.</p>'+(configured507()?btn(on?'Dejar de compartir':'Aceptar y compartir','toggle507('+tab+','+sort+')','primary'):'<p>Servicio aún sin conectar. Tus estadísticas se guardan en este dispositivo.</p>')+btn('Cerrar','closeChooser()')+'</div>')
+ chooser('Compartir estadísticas','<div class="transfer506"><p>Ayuda a equilibrar URAMA. Al finalizar cada partida se enviarán la versión, fase, dificultad, resultado, porcentaje, bajas, armas, daño y sinergias a una hoja privada del desarrollador mediante Google.</p><p>Sin nombre, identificador de jugador ni copia de tu partida. Google recibe datos técnicos de la conexión, como la IP. Puedes detener los envíos futuros aquí.</p>'+(on?'<p id="delivery507" role="status"></p>':'')+(configured507()?btn(on?'Dejar de compartir':'Aceptar y compartir','toggle507('+tab+','+sort+')','primary'):'<p>Servicio aún sin conectar. Tus estadísticas se guardan en este dispositivo.</p>')+btn('Cerrar','closeChooser()')+'</div>')
+ if(on)document.getElementById('delivery507').textContent=status507()
 }
 function toggle507(tab,sort){
  if(!configured507()||!saveShare507(!enabled507()))return
  closeChooser();show507(tab,sort)
 }
 function send507(data){
- if(!enabled507()||navigator.onLine===false)return
- try{fetch(receiver507,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(data)}).catch(()=>{})}catch{}
+ if(!enabled507())return
+ const id=++lastAttempt507
+ if(navigator.onLine===false)return report507(id,'Sin conexión. No se envió la partida.')
+ report507(id,'Envío iniciado.')
+ const fail=()=>report507(id,'Error de conexión. No se pudo confirmar el envío.')
+ try{fetch(receiver507,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(data)}).then(()=>report507(id,'Petición completada. Comprueba la fila en Partidas.'),fail)}catch{fail()}
 }
 function celebrate507(){
  if(!g.new504?.length)return
