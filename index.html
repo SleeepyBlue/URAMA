@@ -9711,7 +9711,7 @@ const armHint = split(
   "Prioriza los grupos que se acercan a la base.|Tormenta de hielo que daña y ralentiza.|Bombardea con cinco proyectiles.|Esfera que atraviesa objetivos y rebota en paredes.|Sigue al enemigo más cercano a la base.|Encadena descargas y puede aturdir.|Deja una zona de fuego persistente.|Atrae enemigos al centro de un vórtice.|Quema en un cono a corta distancia.|Dispara perdigones que empujan.|Coloca explosivos junto a la base.|Empuja y daña en semicírculo.",
 );
 
-const specialHint=[["Al impactar, genera tres explosiones de menor daño.", "Doble daño en el centro.", "Acelera a mitad de vuelo. +40 % de daño y +25 % de tamaño.", "El misil se abre en tres cabezas con un 52 % del daño cada una.", "Ignora el 50 % del blindaje físico.", "Reparte los misiles entre enemigos y garantiza al menos 2 por disparo.", "Las bajas provocadas por el impacto explotan al 50 % del daño del misil."], ["Tras 2 s dentro de la tormenta, congela hasta 2 s.", "Congela a los enemigos y frena a los que vienen detrás.", "Cristales crecen desde la nube y estallan cada segundo.", "Pulsos eléctricos dentro de la tormenta.", "Los enemigos afectados reciben +25 % de daño de fuego durante 4 s.", "Al morir congelado, el enemigo estalla y daña a los cercanos.", "La nube se expande hasta un 70 % más de tamaño."], ["Reduce el blindaje antes del impacto.", "Deja fuego 3 s en cada impacto.", "Bombardeo horizontal. +30 % de tamaño y +25 % de daño.", "El último proyectil inflige el triple de daño y tiene el doble de tamaño.", "Reduce a la mitad la dispersión del disparo. +15 % de daño.", "Cada impacto emite una onda que daña y empuja.", "Tras el impacto, otra explosión adherida al objetivo al 110 % del daño."], ["+15 % de daño y velocidad en cada rebote.", "El primer rebote crea una segunda esfera al 65 % del daño.", "Cada enemigo atravesado genera una onda expansiva.", "Deja fuego durante 3 s al rebotar.", "Aplica frío acumulable al atravesar enemigos.", "30 % de probabilidad de aturdir.", "Explota en el primer enemigo de cada trayecto. Se recarga al rebotar."], ["Atraviesa enemigos y busca alineaciones favorables, priorizando amenazas cercanas.", "Del objetivo salen dos rayos al 42 % de potencia.", "+50 % de daño contra objetivos por debajo del 30 % de vida.", "El blanco recibe +25 % de daño posterior.", "Engrosa el rayo y aumenta su daño hasta el doble.", "Termina con un barrido de lado a lado.", "30 % de probabilidad de aturdir por pulso."], ["Alcanza a dos enemigos adicionales.", "+15 % de daño acumulado por salto.", "+30 % de daño eléctrico recibido durante 10 s.", "Campos eléctricos durante 2 s en los impactos.", "Marca al primer blanco y repite tres descargas desde el módulo.", "Ralentiza a los afectados.", "Recorre la cadena en sentido inverso al 50 % de daño."], ["La quemadura persiste 3 s al salir.", "El fuego salta por contacto a otros enemigos.", "Doble daño en el centro.", "Explota al aterrizar.", "Cada baja dentro del fuego suma 0,5 s, hasta 3 s extra.", "Lanza tres bolas de fuego por segundo desde la zona.", "El tamaño crece hasta un 70 %."], ["Contracción final y explosión de área.", "Triplica el daño propio del núcleo.", "El daño recibido aumenta hasta un 60 % hacia el centro.", "Ralentiza a las víctimas.", "Incendia a los enemigos atrapados.", "Puede aturdir en cada pulso.", "Al cerrarse, empuja a los enemigos hacia arriba."], ["Mantiene una quemadura de 3 s.", "+50 % contra objetivos con menos del 30 % de vida.", "Dos chorros independientes al 75 % de potencia cada uno.", "El fuego se vuelve azul y duplica el daño al mantener el blanco.", "Explosión al eliminar a un enemigo.", "Ralentiza en el cono.", "Arcos eléctricos con posibilidad de aturdir."], ["Dos disparos consecutivos al 75 % de daño.", "Cada perdigón atraviesa un enemigo.", "−22 % de dispersión y +50 % de daño.", "Pequeña explosión con cada impacto.", "Los perdigones que llegan a una pared se reflejan una vez.", "El empujón daña a los enemigos con los que choca la víctima.", "25 % de probabilidad de aturdir por impacto."], ["Detona de nuevo tras 1 s.", "Aumenta la distancia de activación y el tamaño de la explosión.", "Despliega patas y persigue al enemigo más cercano.", "Cada mina libera tres cargas pequeñas sin recursión.", "Enlaza minas cercanas. Cruzar el haz causa daño.", "Congela hasta 2 s en la explosión.", "Aturde hasta 1 s en la explosión."], ["Emite una segunda onda tras 1,25 s.", "Los enemigos empujados dañan y empujan a otros al chocar.", "Ralentiza un 50 % durante 3 s.", "Más daño cuanto mayor sea el desplazamiento.", "La onda incendia a los enemigos.", "Aplica frío acumulable.", "Tras la onda, un arco bloquea el avance durante 5 s. Los enemigos que ya lo cruzaron siguen avanzando."]] ;
+const specialHint=[["Al impactar, genera tres explosiones de menor daño.", "Doble daño en el centro.", "Acelera a mitad de vuelo y golpea más fuerte y más amplio.", "El misil se abre en tres cabezas más pequeñas.", "Ignora la mitad del blindaje.", "Reparte los misiles entre enemigos y garantiza al menos 2 por disparo.", "Las bajas provocadas por el impacto también explotan."], ["Congela a los enemigos que permanecen en la tormenta.", "Congela a los enemigos y frena a los que vienen detrás.", "Cristales crecen desde la nube y estallan cada segundo.", "Pulsos eléctricos dentro de la tormenta.", "Los enemigos afectados sufren más daño de fuego.", "Al morir congelado, el enemigo estalla y daña a los cercanos.", "La nube se expande con el tiempo."], ["Reduce el blindaje antes del impacto.", "Deja fuego en cada impacto.", "Bombardeo horizontal, más amplio y potente.", "El último proyectil inflige el triple de daño y tiene el doble de tamaño.", "Disparos más concentrados y potentes.", "Cada impacto emite una onda que daña y empuja.", "Tras el impacto, una segunda explosión pegada al objetivo."], ["Gana daño y velocidad en cada rebote.", "El primer rebote crea una segunda esfera.", "Cada enemigo atravesado genera una onda expansiva.", "Deja fuego al rebotar.", "Aplica frío acumulable al atravesar enemigos.", "Puede aturdir.", "Explota en el primer enemigo de cada trayecto. Se recarga al rebotar."], ["Atraviesa enemigos y apunta donde alcanza a más.", "Del objetivo salen dos rayos más débiles.", "Más daño contra enemigos malheridos.", "El blanco recibe más daño durante un tiempo.", "Engrosa el rayo y aumenta su daño hasta el doble.", "Termina con un barrido de lado a lado.", "Puede aturdir."], ["Alcanza a dos enemigos adicionales.", "Cada salto hace más daño que el anterior.", "Los enemigos alcanzados sufren más daño eléctrico.", "Deja campos eléctricos en los impactos.", "Marca al primer blanco y repite tres descargas desde el módulo.", "Ralentiza a los afectados.", "La descarga vuelve por la cadena en sentido inverso."], ["La quemadura persiste al salir del fuego.", "El fuego salta por contacto a otros enemigos.", "Doble daño en el centro.", "Explota al aterrizar.", "Cada baja dentro del fuego alarga su duración.", "Lanza tres bolas de fuego por segundo desde la zona.", "La zona crece con el tiempo."], ["Contracción final y explosión de área.", "El núcleo hace mucho más daño.", "Más daño cuanto más cerca del centro.", "Ralentiza a las víctimas.", "Incendia a los enemigos atrapados.", "Puede aturdir en cada pulso.", "Al cerrarse, empuja a los enemigos hacia arriba."], ["Deja a los enemigos ardiendo.", "Más daño contra enemigos malheridos.", "Dos chorros independientes.", "El fuego se vuelve azul y duplica el daño al mantener el blanco.", "Explosión al eliminar a un enemigo.", "Ralentiza en el cono.", "Arcos eléctricos con posibilidad de aturdir."], ["Dos disparos seguidos.", "Cada perdigón atraviesa un enemigo.", "Perdigones más concentrados y potentes.", "Pequeña explosión con cada impacto.", "Los perdigones que llegan a una pared se reflejan una vez.", "El empujón daña a los enemigos con los que choca la víctima.", "Puede aturdir."], ["Vuelve a detonar poco después.", "Aumenta la distancia de activación y el tamaño de la explosión.", "Despliega patas y persigue al enemigo más cercano.", "Al explotar, suelta tres cargas pequeñas.", "Enlaza minas cercanas. Cruzar el haz causa daño.", "Congela al explotar.", "Aturde al explotar."], ["Emite una segunda onda.", "Los enemigos empujados dañan y empujan a otros al chocar.", "Ralentiza a los empujados.", "Más daño cuanto mayor sea el desplazamiento.", "La onda incendia a los enemigos.", "Aplica frío acumulable.", "Tras la onda, un arco frena el avance unos segundos."]] ;
 function explain(o){
  if(g.type?.s)return specialHint[g.type.i][spec[g.type.i].indexOf(o.title)];
  let w=arms.indexOf(o.title);
@@ -9920,10 +9920,10 @@ const help = [
     "Atraviesa un enemigo más e ignora parte del blindaje.",
     "Aumenta el tamaño",
     "+10 % de velocidad de bala",
-    "+2 puntos porcentuales",
+    "+2 % de probabilidad de crítico",
     "+10 % de daño crítico",
     "Desplaza al impactar",
-    "Más potencia. Las mejoras del cañón también refuerzan los módulos y viceversa.",
+    "Nueva generación del cañón: más potencia.",
   ],
   [],
   [
@@ -9931,7 +9931,7 @@ const help = [
     "Renueva las cartas una vez más",
     "Elige una mejora para eliminarla durante esta partida y renovar todas las opciones.",
     "Elige entre cuatro opciones",
-    "Mejora las probabilidades de rareza",
+    "Más cartas legendarias",
     "+5 % de experiencia",
     "+5 % de recursos especiales",
     "Permite instalar un cuarto módulo",
@@ -9939,10 +9939,10 @@ const help = [
   ],
   [
     "Empieza con un escudo más. No protege contra jefes ni minijefes.",
-    "5 % adicional de conservar el escudo",
+    "+5 % de probabilidad de no gastar el escudo al recibir un golpe",
     "Te protege brevemente tras un impacto absorbido.",
     "Empuja la oleada al sufrir un golpe",
-    "Recupera escudos con el tiempo. +1 recuperación por nivel.",
+    "Recupera un escudo cada 60 s. +1 recuperación por nivel.",
   ],
 ];
 function backup() {
@@ -13661,7 +13661,7 @@ function gallery(i, dir = 0) {
 function reward865(o){
   switch(o.title){
     case "Daño global +30 %":return ["Daño +30 %","Para el cañón y todos los módulos."];
-    case "Daño global +20 %":return ["Daño +20 %","Para el cañón y todos los módulos. Se suma a otros premios de daño."];
+    case "Daño global +20 %":return ["Daño +20 %","Para el cañón y todos los módulos."];
     case "Recarga −20 %":return ["Recarga −20 %","Todos los módulos se recargan antes y quedan listos al instante."];
     case "Tres estrellas":return ["Tres estrellas","Para tu módulo menos mejorado.",arms.indexOf(o.desc)];
     case "Control +50 %":return ["Control +50 %","Más empuje, ralentización y aturdimiento."];
@@ -13669,7 +13669,7 @@ function reward865(o){
     case "Recarga −15 %":return ["Recarga −15 %","Los módulos se recargan antes."];
     case "Dos estrellas":return ["Dos estrellas","Sube dos niveles.",arms.indexOf(o.desc)];
     case "Dos proyectiles":return ["Dos proyectiles más","En cada disparo del cañón."];
-    case "Dos escudos":return ["Dos escudos","Bloquean dos impactos. No frenan a jefes ni minijefes.","shield"];
+    case "Dos escudos":return ["Dos escudos","Bloquean dos impactos de aliens normales.","shield"];
     case "Elementos +40 %":return ["Daño elemental +40 %","Incluye las quemaduras."];
     case "Área +40 %":case "Daño en área +40 %":return ["Daño en área +40 %","Explosiones, zonas, conos y ondas."];
     case "Control +30 %":return ["Control mejorado","Más empuje, ralentización y aturdimiento."];
@@ -14374,7 +14374,7 @@ function settings(){
  <div class="switches">${[["Sonido","sound"],["Música","music"],["Animación del menú","fx"]].map(([label,f])=>btn(label+'<span>'+(p[f]!==false?"Sí":"No")+'</span>',"p."+f+"=p."+f+"===false;save();settings()",p[f]!==false?"setOn":"")).join("")}</div>
  ${audioControls27()}
  <div class="settingData"><small>Partida local</small><p>Exporta tu progreso antes de cambiar de archivo o de móvil.</p>
- ${btn("Escala de enemigos","scale41()","quiet")+btn("Banco de pruebas","panel40()","quiet")+btn("Sinergias","comboLabL()","quiet")+btn("Exportar partida","backup()","primary")}
+ ${btn("Exportar partida","backup()","primary")}
  <label>Importar copia<input type="file" accept=".json" onchange="restore(this)"></label></div>
  <small>URAMA　/　4.1 · L</small>`,settings,null,"settings");
  backView=prior;
