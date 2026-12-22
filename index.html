@@ -6915,6 +6915,11 @@ const rangePower41=[.85,1.25,1.15];
 // 4.1 L: arsenal bonus by installed modules, concave star curve, additive Power and Reload cards.
 // Extra enemy life at the end of a Normal phase, calibrated by sector.
 const rampL=[25,12,8,9,11,15,16,9,12,6];
+// Fases que se completaban con demasiada facilidad: solo endurece el último tercio.
+// Experto: cierre más duro donde volver con mejoras regalaba el 100 %. midX separa Experto de Normal en fases empatadas.
+const midX={23:1.35,74:1.35,93:1.35};
+function lateX(n){return !lateL[n]&&(n>10&&n<50||n>70&&n<80)?2:0;}
+const lateL={16:3,27:3.5,33:3.5,36:3,37:3,38:2.5,46:3.5,47:2.5,48:2.5,49:2};
 function rampEndL(n){if(n<=3)return 6+4*(n-1);const x=min(9,max(0,(n-5.5)/10)),i=floor(x),j=min(9,i+1);return rampL[i]+(rampL[j]-rampL[i])*(x-i);}
 // 4.1 L: weapon synergies. Active when both modules reach Tier II (★4).
 const COMBOS_L=[[3,5,"Pinball eléctrico"],[5,10,"Red eléctrica"],[0,6,"Bombardeo incendiario"],[2,7,"Implosión"],[6,8,"Incendio forestal"],[4,10,"Minas cargadas"],[1,8,"Vapor"],[1,9,"Rompehielos"],[6,11,"Avivar"],[0,11,"Contragolpe"],[3,7,"Órbita"],[0,7,"Ojo del huracán"],[1,5,"Ventisca eléctrica"],[5,9,"Perdigones cargados"],[2,10,"Artillería de dispersión"],[2,4,"Designador"],[3,8,"Bola de fuego"],[4,9,"Mira láser"]];
@@ -7099,6 +7104,7 @@ function streamSeed41(seed,tag){
   return (x^(x>>>16))>>>0;
 }
 class Run {
+  get miniL(){return !!this.arsenalL;}
   constructor(p, n, expert, seed, visual = false) {
     let u = p.u,
       h = arr(main.length,()=>0),
@@ -7247,7 +7253,7 @@ class Run {
     // Normal F8.6.9. Only new spawns, including the final boss.
     // 4.1 L: one continuous ramp replaces the F8.6.9 wall and the later +50 %.
     if(this.arsenalL && !this.expert && !this.pre869){
-      const u=min(1,max(0,(this.t/this.time-.25)/.70)),v=min(1,max(0,(this.t/this.time-.65)/.30)),ramp=1+rampEndL(this.n)*(1.3*u*u*(3-2*u)+4.5*v*v*(3-2*v));
+      const u=min(1,max(0,(this.t/this.time-.25)/.70)),v=min(1,max(0,(this.t/this.time-.65)/.30)),ramp=1+rampEndL(this.n)*(1.3*u*u*(3-2*u)+4.5*(lateL[this.n]||1)*v*v*(3-2*v));
       H*=ramp;m*=ramp;
     }else if(!this.expert && !this.pre869){
       const f=this.intensity41(),late=min(1,max(0,(this.n-20)/45));
@@ -7261,6 +7267,7 @@ class Run {
       const normal=ref.add(k,x,y,small,el,v,arguments[6]);
       ref.en.length=0;
       H=max(H,normal.max*(1.4+(this.n-1)/99));
+      if(this.arsenalL){const v=min(1,max(0,(this.t/this.time-.65)/.30));H*=1+lateX(this.n)*v*v*(3-2*v);H*=midX[this.n]||1;}
     }else if(!this.lifeOnly41 && !this.pre869 && !this.arsenalL){
       const weight=min(1,max(0,(this.n-5)/15))*min(1,max(0,(100-this.n)/20));
       H*=1+.5*weight*min(1,max(0,(this.t/this.time-.50)/.25));
@@ -7349,7 +7356,7 @@ class Run {
           const e=this.add(k,k===16?115+170*head:200,22,0,0,0,max(0,(this.originalTime41-42)/this.originalTime41)*fraction);
           e.head=head;e.y=e.r+12;
           const factor=(.35+.65*max(0,min(1,(fraction-.05)/.50)))*(idx?1:1);
-          e.max*=factor;e.h=e.max;
+          e.max*=factor*(this.miniL?(1+(this.expert?1:4)*(k===15?0:this.plan41[2].filter(q=>q<21).length>1?.25:1)*min(1,max(0,(this.n-8)/22))):1);e.h=e.max;if(this.miniL)e.clock=(k==15?4:k==17?9:4)-.01;
         }
         if(k===15)for(let dx of [-45,0,45])this.add(0,200+dx,-12);
         this.sent=++this.miniIndex41===group.length;
@@ -7547,6 +7554,7 @@ class Run {
     if (!e || e.h <= 0 || e.allyUntil>this.wt) return;
     let i = e.k,
       t = this.t;
+    if(this.miniL&&i===20){const o=String(owner);if(e.immL===o){D*=.35;e.blockL=t;}(e.dmgL??={})[o]=(e.dmgL[o]||0)+D;}
     if (!raw) {
       D *= this.boost * e.guard * (1 + e.weak) * (k ? this.element : 1);
       if (k && e.el && k != e.el) D *= (k % 3) + 1 == e.el ? 0.7 : 1.5;
@@ -7684,13 +7692,15 @@ class Run {
         (k == 20 && e.el == 3) ||
         (k == 29 && !e.phase) ||
         k == 30 ||
-        (k == 22 && e.head == 1)
+        (k == 22 && e.head == 1) ||
+        (k == 19 && this.miniL)
       )
         for (let b of live)
           if (
             e != b &&
-            (k == 8 ? dist(b, e) < 60 : k == 12 ? dist(b, e) < 80 : true)
+            (k == 8 ? dist(b, e) < 60 : k == 12 ? dist(b, e) < 80 : k == 19 ? dist(b, e) < 120 : true)
           ) {
+            if (k == 19) { b.guard = min(b.guard, .5); b.veilL = this.t; continue; }
             if (k == 8 || k == 24 || (k == 22 && b.k == 22))
               b.guard = min(b.guard, k == 8 ? 0.6 : 0.75);
             if (k != 8 && k != 22)
@@ -7749,7 +7759,10 @@ class Run {
           ),
         );
       let v=this.travelSpeed(e,t);
+      if(k==16&&this.miniL){if(!this.en.some(b=>b!=e&&b.k==16&&b.h>0)){if(e.twinL==null&&!e.revL){e.twinL=t;const d=this.en.find(b=>b!=e&&b.k==16);e.ghostL=d?{x:d.x,y:d.y}:{x:x<200?x+90:x-90,y};}if(e.twinL!=null&&t-e.twinL>=6){e.twinL=null;e.revL=1;const n2=this.add(16,max(40,min(360,e.ghostL.x)),e.ghostL.y,0,0,0,0);n2.max=e.max;n2.h=.5*e.max;n2.y=max(n2.r+12,min(e.y,e.ghostL.y));n2.head=1-(e.head||0);n2.revL=1;n2.reborn=t;n2.rebornFromL={x:e.x,y:e.y};n2.age=1;this.paid41?.add?.(16);}}else e.twinL=null;}
       if (k == 16 && !live.some((b) => b != e && b.k == 16)) v *= 1.65;
+      if(k==15&&this.miniL&&e.devL)e.guard*=max(.7,1-.06*e.devL);
+      if(k==20&&this.miniL&&!(t-(e.immAt??-99)<4.5)){e.immAt=t;let best=null,bv=0;for(const o in e.dmgL||{})if(e.dmgL[o]>bv){bv=e.dmgL[o];best=o}if(best!==e.immL){e.immL=best;e.immSwapL=t;}e.dmgL={};}
       if (k == 20) {
         e.el = 1 + (floor(a / 8) % 3);
         if (e.el == 1) v *= 1.4;
@@ -7768,8 +7781,10 @@ class Run {
         e.charge = 0;
         if (k == 17) {
           e.lanzado=t;
-          this.fxAdd("pulso",{x:e.x,y:e.y+e.r*.4818*656/653+sin(t*3+e.x*1.05)*2},{x:200,y:594.72},"#fc49de",.5);
-          this.later(.5-1e-8,()=>{this.sabotage=this.t+5;this.contacto=this.t;});
+          const jw=this.miniL?this.mods[e.jamTargetL]:null;
+          this.fxAdd("pulso",{x:e.x,y:e.y+e.r*.4818*656/653+sin(t*3+e.x*1.05)*2},{x:jw?jw.x:200,y:594.72},"#fc49de",.5);
+          if(this.miniL)this.later(.5-1e-8,()=>{if(jw&&this.mods.includes(jw)){jw.jamL=this.t+4.5;jw.jamFromL=this.t;}this.contacto=this.t;});
+          else this.later(.5-1e-8,()=>{this.sabotage=this.t+5;this.contacto=this.t;});
         }
         if (k == 27) {
           let b = live.find((q) => q.k < 15 && q.y < 480);
@@ -7782,15 +7797,17 @@ class Run {
       if (
         (this.olderCombat41 ? live.length<90 : (summonSlots>0 || ![11,18,22,24,28,30].includes(k))) &&
         k >= 11 &&
-        e.clock + 1e-8 >= (k == 15 ? 7 : k == 17 || k == 27 ? 8 : k == 28 ? 9 : 6)
+        e.clock + 1e-8 >= (this.miniL&&k>=15&&k<=20?(k==15?4:k==17?9:4):(k == 15 ? 7 : k == 17 || k == 27 ? 8 : k == 28 ? 9 : 6))
       ) {
         e.clock = 0;
-        if (k == 17 || k == 27) e.charge = t + (k == 17 ? 3 : 2);
+        if (k == 17 || k == 27) e.charge = t + (k == 17 ? (this.miniL?1.5:3) : 2);
+        if(k==17&&this.miniL){const w=this.mods.filter(m=>!(m.jamL>t)).sort((a,b)=>(b.lv||0)-(a.lv||0))[0];e.jamTargetL=w?this.mods.indexOf(w):-1;e.chargeLenL=1.5;}
         if (k == 15)
           for (let b of live
-            .filter((q) => q.k < 15 && dist(e, q) < 80)
-            .slice(0, 3)) {
+            .filter((q) => q.k < 15 && dist(e, q) < (this.miniL?120:80))
+            .slice(0, this.miniL?4:3)) {
             b.h = 0;
+            if(this.miniL){e.devL=(e.devL||0)+1;if(e.devL<=5)e.max*=1.10;e.h=min(e.max,e.h+e.max*.06*(e.burn>0?.25:1));e.r0L??=e.r;e.r=min(e.r0L*1.4,e.r*1.05);(e.ateL??=[]).push({x:b.x,y:b.y,t});if(e.ateL.length>8)e.ateL.shift();}else
             e.h = min(e.max, e.h + e.max * 0.05 * (e.burn > 0 ? 0.25 : 1));
           }
         if (k == 29 && e.phase == 1 && !(this.cleanup>0)) {e.shield = 0.06 * e.max;e.formed=t;}
@@ -7812,6 +7829,7 @@ class Run {
           count=min(count,summonSlots);
           summonSlots-=count;
         }
+        e.n0L=this.en.length;if(k==18&&this.miniL)e.calledL=t;
         for (let j = 0; j < count && !(this.cleanup>0); j++){
           if(k===28){incubate=count;break;}
           this.add(
@@ -7822,6 +7840,7 @@ class Run {
           );
         }
       }
+      if(this.miniL&&k==18&&e.n0L!=null){for(let q=e.n0L;q<this.en.length;q++)if(this.en[q].k===5)this.en[q].rushL=1;e.n0L=null;}
       if(!(e.thaw41>this.wt)&&!(e.recoverUntil>this.wt)&&frozenWalls.some(q=>q!==e&&q.h>0&&q.wall>this.wt&&q.y>e.y&&q.y-e.y<q.r+e.r+6&&abs(q.x-e.x)<q.r+e.r)){
         v*=.55;
         if((e.wallTicks41=(e.wallTicks41||0)+1)>=60){e.wallTicks41=0;e.thaw41=this.wt+1.5;}
@@ -7930,6 +7949,7 @@ class Run {
         if(clock>113)v*=min(2,1+(clock-113)*.035);
       }
       if (k == 14 && h <= 0.5) v *= 1.5;
+      if (e.rushL) v *= 1.8;
     return v;
   }
   // Solve the first contact in simulation ticks. The projectile travels on
@@ -8465,6 +8485,7 @@ class Run {
       s = (k) => w.s.includes(k),
       c = colors[i],
       range = reach(i,a);
+    if(w.jamL>this.t)return;
     w.wait -= wdt * (this.sabotage > this.t ? 0.77 : 1);
     if (w.wait > 1e-8) return;
     const valid=q=>q && q.h>0 && !q.hide && !(q.allyUntil>this.wt) && q.y>=630-range;
@@ -9122,6 +9143,7 @@ class Run {
           y: 360 + this.rng() * 154,
           move: s(2),
           link: s(4),
+          w,
           damage: D,
           r: s(1) ? 65 : 28.35,
           blastR: R * (s(1) ? 1.35 : 1),
@@ -9205,7 +9227,7 @@ class Run {
   }
   links() {
     this.wires = [];
-    const nodes = this.mines.filter((m) => m.link && m.at <= this.wt);
+    const nodes = this.mines.filter((m) => (m.link || m.w?.s.includes(4)) && m.at <= this.wt);
     for (let j = 1; j < nodes.length; j++) {
       const q = nodes[j],
         p = nodes.slice(0, j).sort((a, b) => dist(a, q) - dist(b, q))[0];
@@ -9278,7 +9300,7 @@ class Run {
           : [],
       );
       let ups = [];
-      for (let w of this.mods)
+      for (let w of this.mods.filter(m=>!(this.arsenalL&&m.lv>=9)))
         ["Potencia", "Recarga", ...extra[w.i], null, null, multi[w.i]]
           .slice(0, 6)
           .forEach((v, i) => {
@@ -10458,7 +10480,7 @@ const encounters=(()=>{
  const width=()=>420*.65*1536/1512;
 function pose(b,x,y,d,t){
  const charging=!!b.charge,release=t-(b.lanzado??-100),end=t-(b.cancel??-100);
- const u=charging?min(1,max(0,1-(b.charge-t)/3)):0;
+ const u=charging?min(1,max(0,1-(b.charge-t)/(b.chargeLenL||3))):0;
  const mix=charging?min(1,u*19):max(0,1-min(end,release)/.16);
  ctx.save();ctx.translate(x,y);
  if(mix<1)ctx.drawImage(images[17],-d/2,-d*.458,d,d*.916);
@@ -12961,6 +12983,87 @@ const renderOriginal = (() => {
   function Vhit(x,y,u){if(u<0||u>=.36)return;Vglow(x,y,42,VG,1-u/.36);Vsparks(x,y,u/.36,45,VG);}
   function Vmine(x,y,z,t){Vglow(x,y,24+z*9,VP,.48+z*.5);Vring(x,y,15+2*Math.sin(t*9),VG,1.5,z);for(let j=0;j<3;j++){const a=j*Math.PI*2/3+t;Vline([[x,y],[x+Math.cos(a)*6,y+Math.sin(a)*4],[x+Math.cos(a+.3)*12,y+Math.sin(a+.3)*12]],VW,1,z);}Vdot(x,y,4,VG,z);}
   function Vpt(x,y){return [x*1.05,106+y*653/656];}
+  // 4.1 L: habilidades nuevas de los minijefes, con el lenguaje visual del visor.
+  function miniFxL(){
+    if(!g.miniL)return;
+    const t=g.t,w0=g.wt,few=!p.fx;
+    const VS='#ff67ec',VD='#b58bff',VR='#ff7a3d';
+    const col=o=>o==null?null:(+o>0?colors[+o-1]:'#9fe8ff');
+    for(const e of g.en){
+      if(e.h<=0||!e.boss||e.k<15||e.k>20)continue;
+      const [x,y]=Vpt(e.x,e.y),R=e.r*1.05;
+      // Saboteador: fija el módulo durante la carga.
+      if(e.k===17&&e.charge&&e.jamTargetL>=0){
+        const w=g.mods[e.jamTargetL];if(w){
+          const m=modulePos(keys[w.i]),u=Vc(1-(e.charge-t)/(e.chargeLenL||1.5));
+          ctx.save();ctx.setLineDash([5,7]);ctx.lineDashOffset=-w0*60;Vline([[x,y+R*.5],[m.x,m.y-6]],VS,1.4,.25+.45*u,few?0:6);ctx.restore();
+          const s=30-12*u;ctx.save();ctx.translate(m.x,m.y);ctx.rotate(w0*2.2);
+          for(let j=0;j<4;j++){ctx.rotate(Math.PI/2);Vline([[s,-6],[s,-s],[6,-s]].map(v=>[v[0]*.7,v[1]*.7]),VS,2,.55+.45*u,few?0:8);}
+          ctx.restore();Vglow(m.x,m.y,34,VS,.18+.3*u*(.6+.4*Math.sin(w0*24)));
+        }
+      }
+      // Mutante: escudo hexagonal del color del arma que resiste.
+      if(e.k===20&&e.immL!=null){
+        const c=col(e.immL),hit=Vc(1-(t-(e.blockL??-9))/.3),sw=Vc(1-(t-(e.immSwapL??-9))/.9);
+        Vglow(x,y,R+18,c,.22+.25*hit);
+        ctx.save();ctx.translate(x,y);ctx.rotate(w0*.7);
+        for(let j=0;j<6;j++){const a=j*Math.PI/3,b=a+Math.PI/3,r=R+4+2*Math.sin(w0*5+j),m=(a+b)/2;
+          ctx.save();ctx.globalAlpha=.16+.22*hit;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(Math.cos(a+.1)*r,Math.sin(a+.1)*r);ctx.lineTo(Math.cos(b-.1)*r,Math.sin(b-.1)*r);ctx.lineTo(Math.cos(m)*(r-9),Math.sin(m)*(r-9));ctx.closePath();ctx.fill();ctx.restore();
+          Vline([[Math.cos(a+.1)*r,Math.sin(a+.1)*r],[Math.cos(b-.1)*r,Math.sin(b-.1)*r]],c,3,.75+.25*hit,few?0:9);Vdot(Math.cos(a+.1)*r,Math.sin(a+.1)*r,1.6,VW,.8);}
+        ctx.restore();
+        if(hit>0)Vring(x,y,R+7+6*(1-hit),VW,1.2,hit*.8);
+        if(sw>0){Vboom(x,y,1-sw,c,R+26);const o=+e.immL,label=o>0?arms[o-1]:'Cañón';ctx.save();ctx.globalAlpha=Vc(sw*1.6);ctx.font='800 13px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#070616';ctx.strokeText('Resiste '+label,x,y-R-16);ctx.shadowBlur=8;ctx.shadowColor=c;ctx.fillStyle=c;ctx.fillText('Resiste '+label,x,y-R-16);ctx.restore();}
+      }
+      // Distorsionador: campo que protege a los de alrededor.
+      if(e.k===19){
+        const A=126;Vglow(x,y,A,VD,.10);
+        const pts=[];for(let j=0;j<=48;j++){const a=j/48*Math.PI*2,r=A+4*Math.sin(a*5+w0*2.4)+2*Math.sin(a*9-w0*3.1);pts.push([x+Math.cos(a)*r,y+Math.sin(a)*r]);}
+        Vline(pts,VD,1.6,.42,few?0:8);
+        ctx.save();ctx.setLineDash([2,9]);ctx.lineDashOffset=w0*30;Vring(x,y,A*.72,VD,1,.28);ctx.restore();
+        for(const b of g.en){if(b===e||b.h<=0||!(t-(b.veilL??-9)<.15))continue;const [X,Y]=Vpt(b.x,b.y),rr=b.r*1.05+4;
+          Vline([[x,y],[X,Y]],VD,1,.16);ctx.save();ctx.setLineDash([3,4]);ctx.lineDashOffset=-w0*20;Vring(X,Y,rr,VD,1.4,.75);ctx.restore();}
+      }
+      // Gemelos: cuenta atrás hasta resucitar al hermano.
+      if(e.k===16&&e.twinL!=null){
+        const u=Vc((t-e.twinL)/6),c=e.head?'#5fd8ff':'#ff9a5c',[gx,gy]=Vpt(e.ghostL.x,e.ghostL.y),beat=.5+.5*Math.sin(w0*(8+14*u));
+        Vring(x,y,R+8,'#41345799',3,1);Vring(x,y,R+8,c,3,.9,1-u);
+        Vline(Vpath([x,y],[gx,gy],Math.floor(w0*9),4+6*u),c,1.4,.2+.5*u,few?0:6);
+        Vglow(gx,gy,R*(.8+.5*u),c,.12+.3*u*beat);
+        ctx.save();ctx.setLineDash([4,6]);ctx.lineDashOffset=w0*25;Vring(gx,gy,R*(.6+.4*u),c,1.6,.35+.5*u);ctx.restore();
+        ctx.save();ctx.shadowBlur=8;ctx.shadowColor=c;textAt(Math.ceil((1-u)*4)+'',gx,gy+5,c,15);ctx.restore();
+      }
+      if(e.k===16&&e.reborn!=null){
+        const u=(t-e.reborn)/.8;if(u<1){const c=e.head?'#5fd8ff':'#ff9a5c';Vboom(x,y,u,c,R+30);
+          if(e.rebornFromL){const [fx,fy]=Vpt(e.rebornFromL.x,e.rebornFromL.y);Vline(Vpath([fx,fy],[x,y],7,6),c,3*(1-u)+.5,1-u,few?0:10);Vline(Vpath([fx,fy],[x,y],7,6),VW,1,1-u);}}
+      }
+      // Devorador: absorbe a sus víctimas y crece.
+      if(e.k===15){
+        for(const a of e.ateL||[]){const u=(t-a.t)/.7;if(u<0||u>=1)continue;const [ax,ay]=Vpt(a.x,a.y);
+          for(let j=0;j<5;j++){const v=Ve(Vc(u*1.25-j*.06)),X=ax+(x-ax)*v+Math.sin(j*2.1+u*9)*6*(1-v),Y=ay+(y-ay)*v;Vdot(X,Y,2.6*(1-v)+.8,VF,1-u);}
+          Vglow(ax,ay,16,VF,.5*(1-u));if(u>.6)Vring(x,y,R+4+10*(u-.6)/.4,VF,2,(1-u)*2.2);}
+        const n=Math.min(8,e.devL||0);
+        for(let j=0;j<n;j++){const a=w0*1.6+j*Math.PI*2/n;Vdot(x+Math.cos(a)*(R+7),y+Math.sin(a)*(R+7),2.2,VF,.9);}
+        if(n)Vglow(x,y,R+10,VF,.08+.025*n);
+      }
+      // Reina: llamada al enjambre.
+      if(e.k===18&&e.calledL!=null){const u=(t-e.calledL)/.7;if(u>=0&&u<1){Vboom(x,y,u,VR,R+40);for(let j=0;j<6;j++){const a=j*Math.PI/3+.3;Vline([[x+Math.cos(a)*R*.8,y+Math.sin(a)*R*.8],[x+Math.cos(a)*(R+28*Ve(u)),y+Math.sin(a)*(R+28*Ve(u))]],VR,2,1-u,few?0:6);}}}
+    }
+    // Enjambre en carrera: estela hacia la base.
+    for(const e of g.en){if(!e.rushL||e.h<=0)continue;const [x,y]=Vpt(e.x,e.y),r=e.r*1.05;
+      const gr=ctx.createLinearGradient(x,y-r-26,x,y);gr.addColorStop(0,VR+'00');gr.addColorStop(1,VR);
+      ctx.save();ctx.globalAlpha=.8;ctx.strokeStyle=gr;ctx.lineCap='round';
+      for(const d of [-.5,0,.5]){ctx.lineWidth=d?1.2:2.2;ctx.beginPath();ctx.moveTo(x+d*r,y-r-30+Math.abs(d)*12);ctx.lineTo(x+d*r,y-r*.4);ctx.stroke();}
+      ctx.restore();Vglow(x,y,r+6,VR,.16);}
+    // Módulos apagados por el Saboteador.
+    for(const w of g.mods){if(!(w.jamL>t))continue;const m=modulePos(keys[w.i]),left=Vc((w.jamL-t)/4.5),u=t-(w.jamFromL??t);
+      if(u<.45){glint({x:m.x,y:m.y},'#ff73e3',u/.45,30);}
+      Vdot(m.x,m.y,22,'#120a1e',.55);
+      for(let j=0;j<3;j++){const v=(w0*1.5+j/3)%1;line(m.x-16,m.y+14-30*v,m.x+16,m.y+14-30*v,rgba(VS,.8*Math.sin(Math.PI*v)),1.6);}
+      if(!few&&Vr(Math.floor(w0*14)+w.i)>.55){const a=Vr(Math.floor(w0*14)*3+w.i)*Math.PI*2;Vbolt([m.x,m.y],[m.x+Math.cos(a)*24,m.y+Math.sin(a)*20],.9,1.6,w0);}
+      Vring(m.x,m.y,27,'#41345799',2.5,1);Vring(m.x,m.y,27,VS,2.5,.95,left);
+    }
+  }
+
   function comboFxL(){
     const t=g.wt,act=(a,b)=>g.arsenalL&&!g.comboOffL&&g.mods.some(w=>w.i===a&&w.lv>=4)&&g.mods.some(w=>w.i===b&&w.lv>=4);
     // Persistent states
@@ -13483,6 +13586,7 @@ const renderOriginal = (() => {
       }
     }
     comboFxL();
+    miniFxL();
     if (g.aim) {
       const m = point(g.aim);
       ellipse(m.x, m.y, 10, 10, null, "#fff9");
